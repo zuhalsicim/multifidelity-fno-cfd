@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "multifidelity-fno-cfd"
+version = "1.0.0"
+description = "Fixed-budget multi-fidelity CFD corpus design and Laplace-regularized Fourier Neural Operator conservation gating for 2D incompressible Kolmogorov shear flows."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "Zuhal Karadavut" },
+]
+keywords = [
+    "computational-fluid-dynamics",
+    "fourier-neural-operator",
+    "multi-fidelity",
+    "uncertainty-quantification",
+    "laplace-approximation",
+    "conservation-laws",
+    "kolmogorov-flow",
+    "scientific-machine-learning",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "torch>=2.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.11",
+    "pytest>=8.2",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+multifidelity-fno-cfd = "multifidelity_fno_cfd.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/multifidelity_fno_cfd"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = [
+    "scipy.*",
+]
+ignore_missing_imports = true
