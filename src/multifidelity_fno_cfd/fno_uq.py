@@ -605,8 +605,11 @@ class LaplaceSpectralUQ:
 
         psi_train = self.embed(model, x_train)
         hessian = self.noise_precision * (psi_train.T @ psi_train)
-        precision = hessian + self.prior_precision * np.eye(self.rff_dim, dtype=np.float64)
-        covariance = np.linalg.inv(precision)
+        precision = np.asarray(
+            hessian + self.prior_precision * np.eye(self.rff_dim, dtype=np.float64),
+            dtype=np.float64,
+        )
+        covariance = np.asarray(np.linalg.inv(precision), dtype=np.float64)
 
         self._precision_matrix = precision
         self._covariance_matrix = covariance
