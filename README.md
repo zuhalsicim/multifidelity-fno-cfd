@@ -1,3 +1,5 @@
+> **Archived note:** Active development moved into [invaria v1.1.0](https://github.com/zuhalsicim/invaria) (`physics.symplectic_energy` and `invaria.adapters.tesseract`) and [physdeck v1.1.0](https://github.com/zuhalsicim/physdeck) (2D lattice-Boltzmann wind tunnel and trace inspector).
+
 # multifidelity-fno-cfd
 
 Fixed-budget multi-fidelity CFD corpus design and Laplace-regularized Fourier Neural Operator conservation gating for 2D incompressible Kolmogorov shear flows.
